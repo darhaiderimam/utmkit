@@ -1,0 +1,250 @@
+openapi: 3.0.3
+info:
+  title: UTMKit API
+  description: |
+    UTM link builder and Meta/Google Ads CSV hygiene auditor for performance marketing ops.
+  version: 1.0.0
+  contact:
+    name: darhaiderimam
+    url: https://github.com/darhaiderimam/utmkit
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:8092
+    description: Local Docker Compose / npm run dev
+
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      operationId: getHealth
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, service, version, time]
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  service:
+                    type: string
+                    example: utmkit
+                  version:
+                    type: string
+                    example: 1.0.0
+                  time:
+                    type: string
+                    format: date-time
+
+  /api/utm/build:
+    post:
+      summary: Build a canonical tracked URL
+      operationId: buildUtm
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UtmBuildRequest"
+            example:
+              base_url: https://example.com/landing
+              utm_source: meta
+              utm_medium: paid_social
+              utm_campaign: acme_meta_trial_202604
+              utm_content: carousel_v2
+              naming_pattern: "{client}_{channel}_{offer}_{YYYYMM}"
+              naming_values:
+                client: acme
+                channel: meta
+                offer: trial
+      responses:
+        "200":
+          description: Tracked URL built
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UtmBuildResponse"
+        "422":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /api/audit/csv:
+    post:
+      summary: Audit a Meta or Google Ads CSV export
+      operationId: auditCsv
+      description: |
+        Accepts multipart file upload, JSON with a `csv` string, or raw `text/csv` body.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                csv:
+                  type: string
+                platform:
+                  type: string
+                  enum: [auto, meta, google]
+                naming_pattern:
+                  type: string
+          application/json:
+            schema:
+              type: object
+              required: [csv]
+              properties:
+                csv:
+                  type: string
+                platform:
+                  type: string
+                  enum: [auto, meta, google]
+                naming_pattern:
+                  type: string
+            example:
+              platform: meta
+              naming_pattern: "{client}_{channel}_{offer}_{YYYYMM}"
+              csv: |
+                Campaign Name,Website URL
+                acme_meta_trial_202604,https://example.com?utm_source=meta&utm_medium=paid_social&utm_campaign=acme_meta_trial_202604
+          text/csv:
+            schema:
+              type: string
+      responses:
+        "200":
+          description: Audit completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditResponse"
+        "422":
+          description: Invalid CSV or options
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /openapi.yaml:
+    get:
+      summary: OpenAPI document
+      operationId: getOpenApi
+      responses:
+        "200":
+          description: OpenAPI YAML
+          content:
+            application/yaml:
+              schema:
+                type: string
+
+components:
+  schemas:
+    UtmBuildRequest:
+      type: object
+      required: [base_url, utm_source, utm_medium, utm_campaign]
+      properties:
+        base_url:
+          type: string
+          format: uri
+        utm_source:
+          type: string
+        utm_medium:
+          type: string
+        utm_campaign:
+          type: string
+        utm_content:
+          type: string
+        utm_term:
+          type: string
+        naming_pattern:
+          type: string
+          nullable: true
+        naming_values:
+          type: object
+          additionalProperties:
+            type: string
+
+    UtmBuildResponse:
+      type: object
+      required: [ok, data]
+      properties:
+        ok:
+          type: boolean
+        data:
+          type: object
+          required: [url, params, warnings]
+          properties:
+            url:
+              type: string
+            params:
+              type: object
+              additionalProperties:
+                type: string
+            campaign_name:
+              type: string
+              nullable: true
+            warnings:
+              type: array
+              items:
+                type: string
+
+    AuditFinding:
+      type: object
+      required: [severity, code, message]
+      properties:
+        severity:
+          type: string
+          enum: [critical, high, medium, low]
+        code:
+          type: string
+        message:
+          type: string
+        row:
+          type: integer
+          nullable: true
+        column:
+          type: string
+          nullable: true
+        context:
+          type: object
+          additionalProperties: true
+
+    AuditResponse:
+      type: object
+      required: [ok, data]
+      properties:
+        ok:
+          type: boolean
+        data:
+          type: object
+          required: [platform, rows_scanned, summary, findings]
+          properties:
+            platform:
+              type: string
+            rows_scanned:
+              type: integer
+            summary:
+              type: object
+              additionalProperties:
+                type: integer
+            findings:
+              type: array
+              items:
+                $ref: "#/components/schemas/AuditFinding"
+
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string

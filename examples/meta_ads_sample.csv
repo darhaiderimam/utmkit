@@ -1,0 +1,6 @@
+Campaign Name,Ad Set Name,Ad Name,Website URL,Amount Spent
+acme_meta_trial_202604,Prospecting LAL,Carousel V1,https://example.com/trial?utm_source=meta&utm_medium=paid_social&utm_campaign=acme_meta_trial_202604,120.50
+acme_meta_trial_202604,Retargeting,Static V2,https://example.com/trial?utm_source=meta&utm_medium=paid_social,88.00
+broken_name,Prospecting,Video V1,https://example.com/offer,45.00
+acme_meta_upsell_202604,Prospecting,Carousel V3,,12.00
+acme_meta_upsell_202604,Prospecting Dup,Carousel V3b,https://example.com/upsell?utm_source=meta&utm_medium=paid_social&utm_campaign=acme_meta_upsell_202604,9.25

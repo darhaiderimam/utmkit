@@ -1,0 +1,6 @@
+Campaign,Ad Group,Final URL,Impressions,Clicks
+acme_google_brand_202604,Brand Exact,https://example.com/?utm_source=google&utm_medium=cpc&utm_campaign=acme_google_brand_202604,1000,120
+acme_google_brand_202604,Brand Phrase,https://example.com/?utm_source=google&utm_medium=cpc,800,90
+Bad Campaign Name,Generic,https://example.com/landing,400,20
+acme_google_generic_202604,Generic Broad,,150,5
+acme_google_generic_202604,Generic Exact,https://example.com/landing?utm_source=google&utm_medium=cpc&utm_campaign=acme_google_generic_202604,200,18

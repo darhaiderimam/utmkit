@@ -1,0 +1,20 @@
+{
+  "name": "default_performance_ops",
+  "description": "Canonical campaign naming for paid media hygiene checks",
+  "pattern": "{client}_{channel}_{offer}_{YYYYMM}",
+  "tokens": {
+    "client": "Short lowercase client slug (e.g. acme)",
+    "channel": "Paid channel slug (meta, google, linkedin)",
+    "offer": "Offer or funnel stage (trial, upsell, brand)",
+    "YYYYMM": "Year and month of launch, e.g. 202604"
+  },
+  "examples": [
+    "acme_meta_trial_202604",
+    "acme_google_brand_202604",
+    "acme_meta_upsell_202604"
+  ],
+  "separators": {
+    "token": "_"
+  },
+  "severity_when_broken": "medium"
+}
