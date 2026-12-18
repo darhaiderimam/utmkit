@@ -23,6 +23,10 @@
 - OpenAPI 3 + Docker Compose on port **8092**
 - MIT License
 
+## Deploy on Vercel
+
+Import this GitHub repo in Vercel. Framework: **Next.js** (auto-detected). Build: `npm run build`.
+
 ## Quick start
 
 ### Local (recommended for development)
