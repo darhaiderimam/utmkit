@@ -4,8 +4,15 @@
 [![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-black?logo=vercel&logoColor=white)](https://utmkit-two.vercel.app/)
 
 **UTMKit** is a Next.js portfolio tool for performance marketing ops: build canonical UTM tracked URLs and audit Meta / Google Ads CSV exports for tracking hygiene issues.
+
+## Live demo
+
+**https://utmkit-two.vercel.app/**
+
+![UTMKit screenshot](docs/screenshot.png)
 
 ## Features
 
